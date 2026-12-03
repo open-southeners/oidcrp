@@ -37,12 +37,12 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
       - name: Extract CHANGELOG notes
         id: changelog
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: query
           version: ${{ steps.version.outputs.version }}
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
@@ -55,7 +55,7 @@ jobs:
           MODULE: github.com/${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
-          for attempt in 1 2 3; do
+          for _ in 1 2 3; do
             if curl -fsS "https://proxy.golang.org/${MODULE}/@v/${TAG}.info"; then
               exit 0
             fi
